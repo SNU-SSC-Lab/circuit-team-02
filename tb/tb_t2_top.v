@@ -15,7 +15,8 @@
 //            무작위 10,000작업 / reset 복구 56지점
 // 실행: iverilog -g2012 -o tb.vvp tb_t2_top.v t2_hamming_core.v t2_top.v
 //       vvp tb.vvp +quick        (65,536쌍 생략)
-//       vvp tb.vvp +quick +vcd   (파형 build/t2.vcd 저장)
+//       vvp tb.vvp +quick +vcd   (파형 build/t2.vcd 저장, 앞부분 16작업만)
+//       gtkwave build/t2.vcd tb/t2_wave.gtkw   (주요 신호가 미리 배치된 상태로 열림)
 // =============================================================================
 `timescale 1ns/1ps
 `default_nettype none
@@ -296,6 +297,10 @@ module tb_t2_top;
         send_job(8'hA9, 8'h56, 8'h56, 8'h56, 8'h56);
         wait_all_results;
         $display("[경계] 채점 %0d개, 오류 %0d", results_checked, error_count);
+
+        // 파형은 여기(앞의 16작업)까지만 기록: 파일이 작고 GTKWave에서 보기 쉬움
+        // 전체를 기록하려면 +vcd_all 을 함께 붙여 실행
+        if ($test$plusargs("vcd") && !$test$plusargs("vcd_all")) $dumpoff;
 
         // ---- 3. 비용 조합 6,561개 (9 x 9 x 9 x 9), 실제 5바이트 패킷으로 ----
         for (cost0 = 0; cost0 < 9; cost0 = cost0 + 1)

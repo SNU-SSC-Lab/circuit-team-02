@@ -1,0 +1,46 @@
+[*] GTKWave 설정: make wave 로 열면 주요 신호가 이 순서로 표시됨
+[dumpfile] "build/t2.vcd"
+[timestart] 0
+*-21.600000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[size] 1600 900
+[sst_width] 220
+[signals_width] 300
+[sst_expanded] 1
+@200
+-외부 핀
+@28
+tb_t2_top.CLK
+tb_t2_top.RST_N
+@22
+tb_t2_top.IN[3:0]
+@28
+tb_t2_top.IN_VALID
+tb_t2_top.IN_READY
+@22
+tb_t2_top.OUT[3:0]
+@28
+tb_t2_top.OUT_VALID
+@200
+-top (wrapper)
+@24
+tb_t2_top.dut.state[2:0]
+tb_t2_top.dut.byte_index[2:0]
+@22
+tb_t2_top.dut.assembled_byte[7:0]
+@200
+-core
+@24
+tb_t2_top.dut.u_core.core_state[1:0]
+@22
+tb_t2_top.dut.u_core.reference_L[7:0]
+@28
+tb_t2_top.dut.u_core.diff_bits[7:0]
+@24
+tb_t2_top.dut.u_core.running_cost[3:0]
+tb_t2_top.dut.u_core.bits_counted[2:0]
+tb_t2_top.dut.u_core.best_cost[3:0]
+tb_t2_top.dut.u_core.best_index[1:0]
+@28
+tb_t2_top.dut.u_core.tie_flag
+[pattern_trace] 1
+[pattern_trace] 0

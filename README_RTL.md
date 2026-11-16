@@ -14,15 +14,123 @@ cost[d] = popcount(L XOR R[d])     d = 0, 1, 2, 3     (범위 0~8)
 
 예: `L=A9, R=A8 29 A9 FF` → 비용 `[1,1,0,4]` → 결과 `0x20` (tie=0, d=2, cost=0)
 
+## 목차
+- [빠른 시작](#빠른-시작)
+- [1. 설치 (처음 한 번)](#1-설치-처음-한-번)
+- [2. 파일 구성](#2-파일-구성)
+- [3. 사용법](#3-사용법)
+- [4. t2_hamming_core.v — 계산 회로](#4-rtlt2_hamming_corev--계산-회로)
+- [5. t2_top.v — 최상위 모듈](#5-rtlt2_topv--최상위-모듈)
+- [6. tb_t2_top.v — 무엇을 테스트하나](#6-tbtb_t2_topv--무엇을-테스트하나)
+- [7. 기준 결과](#7-기준-결과-icarus-120--verilator-5020--yosys-033)
+- [8. 팀 확인 필요](#8-팀-확인-필요)
+
 ---
 
-## 파일 구성
+## 빠른 시작
+
+설치가 끝난 상태라면 **Ubuntu 24.04 터미널**에서:
+```bash
+cd ~/circuit-team-02
+git pull                     # 팀원의 최신 변경 받기
+make lint && make quick      # 마지막 줄에 PASS : 16631 results checked 가 나오면 정상
+make wave                    # 파형 보기
+```
+처음이라면 아래 1장부터 따라 하세요.
+
+---
+
+## 1. 설치 (처음 한 번)
+
+> 모든 명령은 표시된 창에서 실행합니다. **PowerShell**은 Windows 창, **Ubuntu**는 WSL의 Ubuntu 24.04 터미널입니다. Git Bash는 쓰지 않습니다.
+
+### 1-1. WSL2와 Ubuntu 24.04 설치 — PowerShell (관리자)
+
+```powershell
+wsl --list --verbose            # 이미 설치된 배포본 확인
+wsl --install -d Ubuntu-24.04   # Ubuntu-24.04가 없을 때만
+wsl --set-default Ubuntu-24.04  # (선택) 앞으로 wsl 만 입력해도 24.04가 열리게
+```
+- 설치가 끝나면 Ubuntu 사용자 이름과 비밀번호를 정합니다. 비밀번호는 입력해도 화면에 보이지 않는 게 정상입니다.
+- 기존 `Ubuntu`(22.04 등)가 있어도 지우지 않고 함께 쓸 수 있습니다. 팀 기준은 **24.04**입니다(22.04는 도구 버전이 달라 결과가 달라질 수 있음).
+
+**Ubuntu 24.04 터미널 여는 법**: 시작 메뉴에서 `Ubuntu 24.04` 실행, 또는 PowerShell에서 `wsl -d Ubuntu-24.04`. 프롬프트가 `사용자@PC이름:~$` 형태면 Ubuntu 안입니다.
+```bash
+lsb_release -r    # Release: 24.04 확인
+cd ~              # 홈 폴더로 이동
+```
+
+### 1-2. 도구 설치 — Ubuntu
+
+```bash
+sudo apt update
+sudo apt install -y git make python3 unzip gh iverilog gtkwave verilator yosys klayout
+```
+
+| 도구 | 용도 |
+|---|---|
+| `iverilog`, `vvp` (Icarus Verilog) | Verilog 컴파일·시뮬레이션 |
+| `gtkwave` | 파형 보기 |
+| `verilator` | 코드 정적 검사(lint) |
+| `yosys` | 논리 합성, 셀 수 확인 |
+| `klayout` | GDS(칩 도면) 보기 — 물리 설계 단계에서 사용 |
+| `git`, `gh` | 버전 관리, GitHub 로그인·업로드 |
+| `make` | `Makefile`의 명령 실행 |
+| `python3`, `unzip` | 보조 스크립트, 압축 해제 |
+
+### 1-3. 버전 확인 — Ubuntu
+
+```bash
+iverilog -V 2>&1 | grep -i "icarus verilog version"
+verilator --version
+yosys -V
+```
+
+| 도구 | 팀 기준 버전 |
+|---|---|
+| Icarus Verilog | 12.0 |
+| Verilator | 5.020 |
+| Yosys | 0.33 |
+
+`iverilog -V | head -1`로 확인하면 `Unable to get version…` 메시지가 덧붙는데, 출력이 잘려서 생기는 것이라 무시해도 됩니다.
+
+### 1-4. GitHub 로그인 — Ubuntu
+
+```bash
+gh auth login
+```
+`GitHub.com` → `HTTPS` → `Yes` → `Login with a web browser` 순서로 고르고, 화면의 8자리 코드를 브라우저(https://github.com/login/device)에 입력합니다.
+
+```bash
+gh auth status                                   # Logged in to github.com account <아이디> 확인
+git config --global user.name  "<GitHub 아이디>"
+git config --global user.email "<GitHub에 등록한 이메일>"
+git config --global --list                       # 설정 확인
+```
+`git config` 두 줄은 **한 줄씩 따로** 실행합니다.
+
+> 로그인 정보는 `~/.config/gh/hosts.yml`에 저장됩니다. WSL 환경을 export해서 다른 사람에게 줄 때는 이 파일이 포함되지 않게 주의하세요.
+
+### 1-5. 저장소 받기와 첫 실행 — Ubuntu
+
+```bash
+cd ~
+gh repo clone SNU-SSC-Lab/circuit-team-02
+cd circuit-team-02
+make lint && make quick
+```
+마지막에 `PASS : 16631 results checked`가 나오면 설치 완료입니다.
+
+---
+
+## 2. 파일 구성
 
 | 파일 | 내용 |
 |---|---|
 | `rtl/t2_hamming_core.v` | 계산 회로 (해밍 거리, 최솟값, tie) |
 | `rtl/t2_top.v` | 최상위 모듈 (외부 핀 13개, 입출력 약속, reset) |
 | `tb/tb_t2_top.v` | 자동 채점 testbench |
+| `tb/t2_wave.gtkw` | GTKWave 설정 (주요 신호 목록과 처음 확대 범위) |
 | `Makefile` | 실행 명령 모음 |
 
 ```
@@ -43,7 +151,125 @@ cost[d] = popcount(L XOR R[d])     d = 0, 1, 2, 3     (범위 0~8)
 
 ---
 
-## 1. `rtl/t2_hamming_core.v` — 계산 회로
+## 3. 사용법
+
+### 3-1. make 명령 — Ubuntu, 저장소 폴더에서
+
+| 명령 | 하는 일 | 소요 시간 | 정상 결과 |
+|---|---|---|---|
+| `make lint` | Verilator로 설계 코드 정적 검사 | 1초 | 명령 줄만 출력되고 경고 없음 |
+| `make quick` | 시뮬레이션 (L/R 65,536쌍 제외) | 약 3초 | `PASS : 16631 results checked` |
+| `make sim` | 전체 시뮬레이션 | 약 30초 | `PASS : 82167 results checked` |
+| `make wave` | 앞부분 16작업의 파형을 저장하고 GTKWave로 열기 | 약 3초 | 주요 신호가 배치된 창이 열림 |
+| `make synth` | Yosys로 일반 게이트 합성, 셀 수 출력 | 수 초 | `Number of cells: 240` 근처 |
+| `make synth LIB=<경로>.lib` | NSPL Liberty로 실제 셀 매핑 (Liberty 확보 후) | | |
+| `make clean` | `build/` 폴더 삭제 | | |
+
+실행 결과물은 모두 `build/`에 생깁니다(`tb.vvp`, `sim.log`, `sim_quick.log`, `t2.vcd`, `synth.log`, 합성 netlist). `build/`는 `.gitignore`에 들어 있어 GitHub에 올라가지 않습니다.
+
+### 3-2. make 없이 직접 실행
+
+```bash
+mkdir -p build
+iverilog -g2012 -o build/tb.vvp tb/tb_t2_top.v rtl/t2_hamming_core.v rtl/t2_top.v   # 컴파일
+vvp build/tb.vvp +quick          # 빠른 시뮬레이션
+vvp build/tb.vvp                 # 전체 시뮬레이션
+vvp build/tb.vvp +quick +vcd     # 파형 저장 (앞부분 16작업)
+vvp build/tb.vvp +quick +vcd +vcd_all   # 파형 전체 저장 (약 100MB, 느림)
+gtkwave build/t2.vcd tb/t2_wave.gtkw &  # 파형 보기
+verilator --lint-only -Wall --top-module t2_top rtl/t2_hamming_core.v rtl/t2_top.v
+```
+- `-g2012`는 SystemVerilog 문법을 켜는 옵션입니다. testbench가 `fork … join_any`를 쓰므로 반드시 필요합니다.
+- `+quick`, `+vcd`, `+vcd_all`은 testbench에 전달하는 옵션(plusarg)입니다.
+
+### 3-3. GTKWave 사용법
+
+`make wave`로 열면 아래 신호가 미리 배치되어 있고, 처음 약 16μs(작업 3개)가 보입니다.
+
+| 묶음 | 신호 |
+|---|---|
+| 외부 핀 | `CLK`, `RST_N`, `IN`, `IN_VALID`, `IN_READY`, `OUT`, `OUT_VALID` |
+| top | `state`, `byte_index`, `assembled_byte` |
+| core | `core_state`, `reference_L`, `diff_bits`(2진수), `running_cost`, `bits_counted`, `best_cost`, `best_index`, `tie_flag` |
+
+| 하고 싶은 것 | 방법 |
+|---|---|
+| 신호 추가 | 왼쪽 위 SST에서 `tb_t2_top` → `dut` → `u_core` 펼치기 → 아래 목록의 신호 더블클릭 |
+| 확대/축소 | 툴바 돋보기 `+` / `-`, 또는 `Ctrl` + 마우스 휠 |
+| 전체 보기 | 툴바 `Zoom Fit` |
+| 특정 시점 값 | 파형 클릭 → 세로 커서 위치의 값이 신호 이름 옆에 표시 |
+| 10진수/2진수로 보기 | 신호 이름 우클릭 → `Data Format` → `Decimal` / `Binary` |
+| 배치 저장 | `File` → `Write Save File` → 다음부터 `gtkwave build/t2.vcd <저장파일>.gtkw` |
+
+맨 앞 약 0.3μs의 빨간색(X)은 reset 전이라 정상입니다.
+
+**첫 작업 따라가 보기** (`L=A9`, `R0~R3 = 00, 11, 22, 33`): `assembled_byte`가 `A9 → 00 → 11 → 22 → 33`으로 바뀌고, 각 R마다 `running_cost`가 4까지 올라갑니다. 네 후보 모두 비용 4라서 `best_cost`는 9 → 4, 두 번째 후보부터 `tie_flag=1`. 마지막에 `OUT`이 `4`, `8`로 나와 결과 `0x84`(tie 1, d 0, cost 4)가 됩니다.
+
+### 3-4. Git 작업 순서
+
+```bash
+cd ~/circuit-team-02
+git pull                          # 1. 시작 전: 팀원 변경 받기
+# ... 코드 수정 ...
+make lint && make quick           # 2. 올리기 전: 반드시 PASS 확인
+git status                        # 3. 바뀐 파일 확인
+git add <바뀐 파일들>              # 4. 올릴 파일 고르기
+git commit -m "무엇을 바꿨는지 한 줄"  # 5. 내 PC에 기록
+git push                          # 6. GitHub에 업로드
+```
+
+| 용어 | 의미 |
+|---|---|
+| repo (저장소) | 프로젝트 폴더 + 모든 변경 기록. GitHub에 원격 repo, 내 PC(`~/circuit-team-02`)에 로컬 repo |
+| `clone` | 원격 repo를 내 PC로 처음 복사 |
+| `add` | 이번 기록에 넣을 파일 고르기 |
+| `commit` | 고른 파일의 현재 상태를 **내 PC**에 기록 (GitHub에는 아직 안 올라감) |
+| `push` | 내 PC의 기록을 GitHub에 업로드 |
+| `pull` | GitHub의 새 기록을 내 PC로 받기 |
+| branch | 갈라진 작업 줄기. `main`은 팀이 확정한 버전 |
+| Pull Request (PR) | 내 branch를 `main`에 합쳐 달라는 요청. 다른 팀원이 검토 후 합침 |
+
+**검토가 필요한 수정은 branch + PR로** (계획서: 최종 검토는 작성자가 아닌 사람이 함):
+```bash
+git switch -c <브랜치이름>              # 새 branch 만들고 이동
+# ... 수정, make quick, add, commit ...
+git push -u origin <브랜치이름>          # GitHub에 branch 업로드
+# GitHub 화면의 "Compare & pull request" → PR 생성 → 팀원 승인 → Merge
+git switch main && git pull             # 합쳐진 뒤 main으로 돌아와 최신화
+```
+
+**올리면 안 되는 것**: `build/`, NSPL PDK 원본 파일, 로그인 토큰·SSH 키. `git add .` 대신 파일 이름을 직접 적고, 올리기 전에 `git status`로 목록을 확인하세요.
+
+### 3-5. Vivado(xsim)로 돌릴 때
+
+이 저장소의 기준 도구는 Icarus입니다. Vivado로 확인하려면 Tcl Console에서:
+```tcl
+set_property file_type SystemVerilog [get_files tb_t2_top.v]
+set_property top tb_t2_top [get_filesets sim_1]
+set_property -name {xsim.simulate.runtime} -value {all} -objects [get_filesets sim_1]
+set_property -name {xsim.simulate.xsim.more_options} -value {-testplusarg quick} -objects [get_filesets sim_1]
+launch_simulation
+```
+- testbench를 일반 Verilog로 읽으면 `Syntax Error Files`로 빠지고, 설계(`t2_top`)만 단독 실행되어 모든 신호가 X/Z로 나옵니다.
+- Vivado 기본 실행 시간(1000ns)은 작업 하나도 끝나지 않으므로 `runtime all`이 필요합니다.
+
+### 3-6. 자주 나는 문제
+
+| 증상 | 원인과 해결 |
+|---|---|
+| `gh: command not found` | `sudo apt install -y gh` |
+| `cp: cannot stat …` | 경로가 틀림. 공백·한글이 있는 경로는 따옴표로 감싸기. `find /mnt/c/Users/<사용자> -maxdepth 5 -name "파일이름*"`으로 위치 확인 |
+| `git config` 사용법만 잔뜩 출력 | 명령 두 개를 한 줄에 붙여 씀. 한 줄씩 실행 |
+| `git push` 에서 `rejected … fetch first` | 팀원이 먼저 올림. `git pull` 후 다시 `git push` |
+| `git push` 에서 `Permission denied` / `403` | 저장소 쓰기 권한 없음. 저장소 관리자에게 Write 권한 요청 |
+| GTKWave가 빈 화면 | `make wave`로 열기(설정 파일 포함). 직접 열었다면 SST에서 신호를 추가하고 `Zoom Fit` |
+| 파형이 전부 X | reset 전 구간이거나, testbench 없이 `t2_top`만 실행함 |
+| `lsb_release`가 22.04 | 옛 Ubuntu에 들어옴. `exit` 후 `wsl -d Ubuntu-24.04` |
+| `/mnt/c` 아래에서 작업하니 느림 | 작업은 WSL 홈(`~/circuit-team-02`)에서. OneDrive 폴더에서 직접 작업하지 않기 |
+
+---
+
+## 4. `rtl/t2_hamming_core.v` — 계산 회로
 
 외부 핀을 모르는 순수 계산부입니다. top이 바이트를 1클록 동안 넘겨주면(`candidate_valid=1`) 받아서 처리합니다.
 
@@ -91,7 +317,7 @@ ST_WAIT_BYTE ──(R 받음)──▶ ST_COUNT_BITS ──(8번 셈)──▶ S
 
 ---
 
-## 2. `rtl/t2_top.v` — 최상위 모듈
+## 5. `rtl/t2_top.v` — 최상위 모듈
 
 외부 핀과 core를 잇는 부분입니다. 핀 이름은 계획서 3장 그대로입니다.
 
@@ -161,7 +387,7 @@ ST_RECV_LOW → ST_RECV_HIGH → ST_SEND_TO_CORE ─(L)─▶ ST_RECV_LOW
 
 ---
 
-## 3. `tb/tb_t2_top.v` — 무엇을 테스트하나
+## 6. `tb/tb_t2_top.v` — 무엇을 테스트하나
 
 칩이 되지 않는 시험 프로그램입니다. 가짜 호스트로 입력을 넣고, 정답 모델과 출력을 비교해 PASS/FAIL을 냅니다.
 
@@ -214,32 +440,14 @@ PASS : 16631 results checked
 
 ---
 
-## 실행 (WSL2 Ubuntu 24.04)
-
-```
-make lint    # Verilator 정적 검사, 경고 0이어야 함
-make quick   # 빠른 시뮬레이션, 시험 4 제외 (약 3초)
-make sim     # 전체 시뮬레이션 (약 30초)
-make wave    # 파형 저장 후 GTKWave
-make synth   # Yosys 일반 게이트 합성 / make synth LIB=<NSPL liberty> 로 실제 셀 매핑
-make clean   # build/ 삭제
-```
-
-Makefile 없이 직접 실행:
-```
-mkdir -p build
-iverilog -g2012 -o build/tb.vvp tb/tb_t2_top.v rtl/t2_hamming_core.v rtl/t2_top.v
-vvp build/tb.vvp +quick
-```
-
-## 기준 결과 (Icarus 12.0 / Verilator 5.020 / Yosys 0.33)
+## 7. 기준 결과 (Icarus 12.0 / Verilator 5.020 / Yosys 0.33)
 
 - `make quick`: 16,631개 PASS / `make sim`: 82,167개 PASS
 - lint 경고 0
 - 일반 게이트 합성 약 240셀 (플립플롭 67개)
 - 일부러 넣은 버그 2종(tie가 해제되지 않는 버그, 동률일 때 뒤 후보로 바뀌는 버그)을 testbench가 검출함을 확인
 
-## 팀 확인 필요
+## 8. 팀 확인 필요
 
 - **지연**: 계획서 4장의 DISPATCH 안(53클록)으로 구현. 교수님 원안은 48클록 (입력 10 + 계산 36 + 출력 2). 어느 쪽으로 할지 확정 필요
 - **reset 2단 동기화기**: 계획서에 없는 추가 사항

@@ -20,7 +20,7 @@ quick: $(BUILD)/tb.vvp          ## 65,536쌍 제외 빠른 회귀
 
 wave: $(BUILD)/tb.vvp           ## 파형 생성 후 GTKWave
 	vvp -n $< +quick +vcd
-	gtkwave $(BUILD)/t2.vcd &
+	gtkwave $(BUILD)/t2.vcd tb/t2_wave.gtkw &
 
 lint:                           ## Verilator lint (폭·미사용 신호 등)
 	verilator --lint-only -Wall --top-module t2_top $(RTL)
