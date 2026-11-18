@@ -1,0 +1,390 @@
+{
+  "scope": "Team2 local independent RTL verification; checkout-based gate",
+  "tested_source_oid": "99cb0f2c0c0b402a47d0637c9c4f7c381688ea9c",
+  "base_tree": "62144ac64f76df58d00cf95c1e786df61df52721",
+  "source_sha256": {
+    ".gitignore": "62640ca20df35c7cf5aa132a29157fe7abd753983c30a82ddf4690884944660d",
+    "Makefile": "9db72822aeb684a7ebff78d209a9d4ed3702cbdd139dcaceaea9435fd4d857fa",
+    "README.md": "7ccf985c015e7eea82396785605ea02f7124ee6d54368fd4b4e093471c758792",
+    "README_RTL.md": "eac4e5bdd1302d39a868cc821341862a57bafdd98d4b8a41a2cd1982dda01d44",
+    "rtl/t2_hamming_core.v": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+    "rtl/t2_top.v": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+    "tb/t2_wave.gtkw": "7ee0e312e5fc9de4ebb069dfe12286b234b6d0db3fd2b3494e22a8cee15a45ee",
+    "tb/tb_t2_top.v": "7db0e2ebcb089ddfdccfc05ea8df26173fb24fb007e4de414bcc42371db16982"
+  },
+  "original_return_zip_sha256": "ff78b22d0fda03aafda3b6c37e0f4511b98a8089fcca574a636208b89720279d",
+  "headers_and_source_unchanged": true,
+  "raw_sha256": {
+    "t2-full/RESULT.json": "52d5b359562a71954c54fb22e831301d7ddd2dc48decd759f5b2ee1776f64be0",
+    "t2-spec/RESULT.json": "d64c1b3cab300ef64740897bdced9590883a16104e9e837d01958086d738f1b0",
+    "t2-pins/RESULT.json": "ad52b07d7de7811e9f5240fb31f72c107795820e45a70f8f2e1aea1a1dc09705",
+    "t2-qualification/RESULT.json": "aa6dea1663fc4b0ecae1a2cb1f94c51c30ddbcc250738539a2d5cc51f22c034a",
+    "t2-history/RESULT.json": "b4b5748548ce509fadf1a04d062d77c54c9a9301423eae2cf8f1b8674fe8b9a8",
+    "t2-full/logs/reset/stdout.log": "9e87f6c2819d4e96f422dd71edd2e5b659fde031644f1999c52d10becc9edea3",
+    "t2-full/logs/reset/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "t2-full/artifacts/full.pins": "7c23c4500e80ff4a97dd3138a84a2721585c165be807e98b5b7f25f610a90e9c",
+    "t2-full/artifacts/full.txt": "1a234d4a6ba4e66c9de237f977a71b7f918d8b256a165f48b5be4b3ef7323335"
+  },
+  "export_policy": "Local absolute paths removed. Raw SHA-256 refers to original bytes. The adjacent .sha256 identifies this shared JSON.",
+  "runtime": {
+    "python3": {
+      "version": "Python 3.12.3",
+      "executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+    },
+    "iverilog": {
+      "version": "Icarus Verilog version 12.0 (stable) ()",
+      "executable_sha256": "a6071e4b4a68feafca0c8ee0e6aa275eee9a43a108c62801cfd1eca6eab6d8a3"
+    },
+    "vvp": {
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "executable_sha256": "a10bd7d4a0850308ac8c2c98115b6a3084f9be978307610f2a521190c28f4023"
+    },
+    "verilator": {
+      "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+      "executable_sha256": "4c6292ab82e57b7f34ab26dbae86ba9c494bacfb088b6ff34be93c553d1301b1"
+    },
+    "yosys": {
+      "version": "Yosys 0.33 (git sha1 2584903a060)",
+      "executable_sha256": "88c0a12bb814a1a8716b1ae10b482e35d3005ed558e1f5f626b3dc983ea3abd0"
+    },
+    "git": {
+      "version": "git version 2.43.0",
+      "executable_sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201"
+    }
+  },
+  "original_full_gate": {
+    "exit": 1,
+    "status": "DUT_FAIL",
+    "timing": "dispatch",
+    "seed_hex": "0x20261118",
+    "legacy_quick": 16631,
+    "legacy_full": 82167,
+    "profiles": {
+      "smoke": {
+        "cases": 12,
+        "sampled_clocks": 677,
+        "input_accepts": 120,
+        "output_samples": 24,
+        "max_latency": 11,
+        "phase_counts": {
+          "directed": 12
+        },
+        "latencies": {
+          "11": 12
+        },
+        "no_gap_start_intervals": {
+          "53": 11
+        },
+        "unique_cost_tuples": 0,
+        "unique_pairs": 0,
+        "xor_masks_per_slot": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "vector_sha256": "80e526982dfde154593c1ff3315ce94e4959ce775b8541107c6575f0b8a31f3a",
+        "sample_sha256": "f87200db5618ed899f4c2fbc1c2eb29ee03973806fb365f6626d445d06195d29",
+        "status": "PASS"
+      },
+      "quick": {
+        "cases": 17597,
+        "sampled_clocks": 1013810,
+        "input_accepts": 175970,
+        "output_samples": 35194,
+        "max_latency": 11,
+        "phase_counts": {
+          "directed": 12,
+          "xor_each_slot": 1024,
+          "cost_matrix": 6561,
+          "random_stall": 10000
+        },
+        "latencies": {
+          "11": 17597
+        },
+        "no_gap_start_intervals": {
+          "53": 7610
+        },
+        "unique_cost_tuples": 6561,
+        "unique_pairs": 0,
+        "xor_masks_per_slot": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "vector_sha256": "fde61bb9fb3736cfaba2a405f5ebff55b05653c13df955acd652789ab34501f9",
+        "sample_sha256": "01ad6cd2d8972b01acc0fc9c9be442b23774b69c42bee67a18da9dbde7e1abcd",
+        "status": "PASS"
+      },
+      "full": {
+        "cases": 83133,
+        "sampled_clocks": 4487218,
+        "input_accepts": 831330,
+        "output_samples": 166266,
+        "max_latency": 11,
+        "phase_counts": {
+          "directed": 12,
+          "xor_each_slot": 1024,
+          "cost_matrix": 6561,
+          "lr_r0": 65536,
+          "random_stall": 10000
+        },
+        "latencies": {
+          "11": 83133
+        },
+        "no_gap_start_intervals": {
+          "53": 73146
+        },
+        "unique_cost_tuples": 6561,
+        "unique_pairs": 65536,
+        "xor_masks_per_slot": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "vector_sha256": "1a234d4a6ba4e66c9de237f977a71b7f918d8b256a165f48b5be4b3ef7323335",
+        "sample_sha256": "7c23c4500e80ff4a97dd3138a84a2721585c165be807e98b5b7f25f610a90e9c",
+        "status": "PASS"
+      }
+    }
+  },
+  "reset": {
+    "cases": 165,
+    "recovered": 165,
+    "post_edges": 825,
+    "out_valid_leak_cases": 9,
+    "out_valid_leak_edges": 12,
+    "leak_offsets": [
+      49,
+      50,
+      51
+    ],
+    "ready_observation_cases": 51,
+    "union_observation_cases": 57,
+    "dispatched_state_bins": 53,
+    "first_e50_pre_post": [
+      "PRE t=50 w=4 e=50 ready=0 valid=0 out=0",
+      "POST t=50 w=4 e=50 ready=0 valid=1 out=1",
+      "PRE t=50 w=4 e=51 ready=0 valid=1 out=1",
+      "POST t=50 w=4 e=51 ready=0 valid=1 out=9",
+      "PRE t=50 w=4 e=52 ready=0 valid=1 out=9",
+      "POST t=50 w=4 e=52 ready=0 valid=0 out=0"
+    ]
+  },
+  "spec_gate_smoke_exit": 1,
+  "normal_pin_smoke_exit": 0,
+  "checker_controls": {
+    "count": 23,
+    "names": [
+      "positive",
+      "wrong_golden",
+      "truncated_vector",
+      "duplicate",
+      "missing_marker",
+      "malformed_second",
+      "zero",
+      "corrupt_fields",
+      "stderr_error",
+      "nonzero",
+      "missing_log",
+      "hash_mismatch",
+      "wrong_revision",
+      "source_hash_mismatch",
+      "wrong_checkout_cli",
+      "existing_output_cli",
+      "optimize_O",
+      "optimize_OO",
+      "optimize_environment",
+      "process_timeout",
+      "child_group_cleanup",
+      "unexpected_fatal_with_known_leak",
+      "synthetic_zero_leak"
+    ],
+    "exit": 0
+  },
+  "mutations": {
+    "faults": 16,
+    "detected": 16,
+    "equivalent_pair_costs": 65536,
+    "cases": [
+      {
+        "name": "sticky_tie",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+        "mutant_sha256": "db749b079bbca9228bb1bde44d642c02ee32f01abc5b3cd0117ddaf91c9d223c"
+      },
+      {
+        "name": "last_equal_wins",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+        "mutant_sha256": "feba18737d088143dff928e2e05eea4aaa1858ff0d6f1e3198a46b2211b188da"
+      },
+      {
+        "name": "skip_last_bit",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+        "mutant_sha256": "f5db4ef7bd97d79aabcafbcd2c57e9fa19a79117f6df593f510b45df4cfca73a"
+      },
+      {
+        "name": "bad_r3_index",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "f917df5b80dce50fa02610801908a2009ccc19181fc73c16286b33c2be56cade"
+      },
+      {
+        "name": "ignore_ready",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "ea7b15102e365b857d5bd12e021f04bab4c942c54af4a037b10df6b16fd2cec1"
+      },
+      {
+        "name": "suppress_output",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "1fc6d503cee507f40e5c2349327d5c2b71068783e56f40f254b03b503ae597f9"
+      },
+      {
+        "name": "drop_high",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "124b28468eead011a659dc3550ef45619b7ec46b53c2f8236f53655ae16cfb78"
+      },
+      {
+        "name": "extra_output",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "76ef456984f50ce6adcd88a5b7f61e373d5dbbbf0e8f9abe44f3e85aeebedff1"
+      },
+      {
+        "name": "control_x",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "c44bfd92233f4d7ea325f7708a87e7e7c09d25401911600f5be31c98928c94bf"
+      },
+      {
+        "name": "control_z",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "1519063185462ec961b0083ff72482242f27c64ec50a63c82145186d64cfe745"
+      },
+      {
+        "name": "valid_data_z",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "668c7fe8fef08a278e757605ff21a3bf05ab6d96154388b60b30929299e6e96b"
+      },
+      {
+        "name": "idle_data_x",
+        "purpose": "positive_control",
+        "status": "EXPECTED_PASS",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "aaabbf15475cb23f8b0403cb91505c7afbc8ecd7865099fec163d8f909a4f2dd"
+      },
+      {
+        "name": "broken_recovery",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "recovery",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "93fd4a4ce8eb4156bcad8b060b0b0db723b8c4345e46b68bc0f353763f2afe33"
+      },
+      {
+        "name": "all_bytes_nibble_swap",
+        "purpose": "positive_control",
+        "status": "EXPECTED_PASS",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "36c4c9c7931e45b4c77195ab1328e178bf6106b556693efac522da1fc5aa6025"
+      },
+      {
+        "name": "r3_only_nibble_swap",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "ffaa4bcbb277c97352e8a8d311796dfba74ed902a7cf64405076f7118b0cb5a0"
+      },
+      {
+        "name": "result_nibbles_reversed",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "c1622c3bbe62fb54a5524d87234d83788e4d8da986344bb64ceb6bad38da7d56"
+      },
+      {
+        "name": "ready_pin_only_stuck",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "1b2a12687bdae45da5ded8cfbaa6314fc867e1ffa9a4227889a95dfbba2c8840"
+      },
+      {
+        "name": "ready_register_stuck",
+        "purpose": "dut_fault",
+        "status": "KILLED",
+        "suite": "pins",
+        "original_sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+        "mutant_sha256": "aeef9403b1d2cecce7afca46c11b4ad9feb532457882c94eed9f18e5b0fea25c"
+      },
+      {
+        "name": "host_accepted_x",
+        "purpose": "host_negative",
+        "status": "HOST_NEGATIVE_DETECTED",
+        "suite": "pins",
+        "original_sha256": "1575a7929226881b37b0681a1376a0a9cd8e21ea87fcab7eec89f8bb38720b42",
+        "mutant_sha256": "fc7aba4800a665c9f2ac7f679b9f58b089c028219e2f21ad7ee078de8f1a8c01"
+      },
+      {
+        "name": "host_accepted_z",
+        "purpose": "host_negative",
+        "status": "HOST_NEGATIVE_DETECTED",
+        "suite": "pins",
+        "original_sha256": "1575a7929226881b37b0681a1376a0a9cd8e21ea87fcab7eec89f8bb38720b42",
+        "mutant_sha256": "2ee9464bdfb49457965aefa83a34e5a335ccefe212b9236fe9194818b651c2e2"
+      }
+    ]
+  },
+  "history": {
+    "status": "HISTORICAL_MATCH",
+    "exit": 0,
+    "original_exit": 1,
+    "profile": "full"
+  },
+  "not_executed": [
+    "PDK mapping",
+    "gate-level simulation",
+    "STA",
+    "DRC/LVS/PEX",
+    "silicon signoff",
+    "RTL owner repair",
+    "independent final acceptance",
+    "Vivado/xsim"
+  ]
+}
