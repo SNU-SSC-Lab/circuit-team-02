@@ -23,7 +23,8 @@ cost[d] = popcount(L XOR R[d])     d = 0, 1, 2, 3     (범위 0~8)
 - [5. t2_top.v — 최상위 모듈](#5-rtlt2_topv--최상위-모듈)
 - [6. tb_t2_top.v — 무엇을 테스트하나](#6-tbtb_t2_topv--무엇을-테스트하나)
 - [7. 기준 결과](#7-기준-결과-icarus-120--verilator-5020--yosys-033)
-- [8. 팀 확인 필요](#8-팀-확인-필요)
+- [8. 합성 보고서 확인](#8-합성-보고서-확인-make-synth-lib-후)
+- [9. 팀 확인 필요](#9-팀-확인-필요)
 
 ---
 
@@ -161,11 +162,11 @@ make lint && make quick
 | `make quick` | 시뮬레이션 (L/R 65,536쌍 제외) | 약 3초 | `PASS : 16631 results checked` |
 | `make sim` | 전체 시뮬레이션 | 약 30초 | `PASS : 82167 results checked` |
 | `make wave` | 앞부분 16작업의 파형을 저장하고 GTKWave로 열기 | 약 3초 | 주요 신호가 배치된 창이 열림 |
-| `make synth` | Yosys로 일반 게이트 합성, 셀 수 출력 | 수 초 | `Number of cells: 240` 근처 |
-| `make synth LIB=<경로>.lib` | NSPL Liberty로 실제 셀 매핑 (Liberty 확보 후) | | |
+| `make synth` | Yosys로 일반 게이트 합성, 셀 수 출력 → `build/synth_generic.log` | 수 초 | `Number of cells: 238` 근처 |
+| `make synth LIB=<경로>.lib` | NSPL Liberty로 실제 셀 매핑 → `build/synth_lib.log` (셀 면적 포함) | 수 초 | `Chip area for top module` 줄, DFF 65개, `$_…`·latch 0개 |
 | `make clean` | `build/` 폴더 삭제 | | |
 
-실행 결과물은 모두 `build/`에 생깁니다(`tb.vvp`, `sim.log`, `sim_quick.log`, `t2.vcd`, `synth.log`, 합성 netlist). `build/`는 `.gitignore`에 들어 있어 GitHub에 올라가지 않습니다.
+실행 결과물은 모두 `build/`에 생깁니다(`tb.vvp`, `sim.log`, `sim_quick.log`, `t2.vcd`, 합성 보고서 `synth_generic.log`·`synth_lib.log`, 합성 netlist). `build/`는 `.gitignore`에 들어 있어 GitHub에 올라가지 않습니다.
 
 ### 3-2. make 없이 직접 실행
 
@@ -380,7 +381,7 @@ ST_RECV_LOW → ST_RECV_HIGH → ST_SEND_TO_CORE ─(L)─▶ ST_RECV_LOW
 
 ### 설계 선택 사항
 
-- **reset 2단 동기화**: `RST_N`을 플립플롭 2개에 통과시켜 내부 `reset`으로 사용. 그래서 `RST_N=0` 직후 2클록 동안은 이전 출력이 나올 수 있으며, 호스트는 reset 중의 출력을 무시함
+- **reset**: 동기식 active-low. `RST_N=0`인 **첫 상승 에지**에서 모든 상태와 출력(`IN_READY`, `OUT_VALID`, `OUT`)이 0으로 초기화됨 (학습 가이드: "RST_N=0인 상승 에지에서 초기화"). 초기 버전의 2단 동기화기는 reset을 2클록 늦춰 출력이 폐기되지 않는 문제가 있어 제거함 (B 독립 검증에서 발견)
 - **출력 핀 레지스터화**: `IN_READY`, `OUT`, `OUT_VALID`를 플립플롭에서 바로 내보냄 (pad로 순간 잡음이 나가지 않게). 레지스터는 한 클록 늦게 바뀌므로 `next_state`를 보고 미리 세팅
 - **e50 → e51 출력**: 최종 비교 에지에 core 결과가 갱신되므로, 그 에지에서 `result_byte_after_compare`(곧 저장될 값)를 출력 레지스터에 넣음
 - **출력하지 않을 때 `OUT = 0`**
@@ -444,11 +445,21 @@ PASS : 16631 results checked
 
 - `make quick`: 16,631개 PASS / `make sim`: 82,167개 PASS
 - lint 경고 0
-- 일반 게이트 합성 약 240셀 (플립플롭 67개)
+- 일반 게이트 합성 약 238셀 (플립플롭 65개, reset 동기화기 제거 후)
 - 일부러 넣은 버그 2종(tie가 해제되지 않는 버그, 동률일 때 뒤 후보로 바뀌는 버그)을 testbench가 검출함을 확인
 
-## 8. 팀 확인 필요
+## 8. 합성 보고서 확인 (`make synth LIB=` 후)
+
+`build/synth_lib.log`에서 확인합니다. 면적 예산과 제출 증거(셀 면적, 순차소자 수)에 씁니다.
+
+- [ ] `Chip area for top module '\t2_top'` 값이 0.30 mm² (= 300,000 µm²) 이하
+- [ ] 플립플롭 65개 (reset 동기화기 제거 후 기대값)
+- [ ] latch 0개, Yosys 일반 셀(`$_…`) 0개 → 셀 라이브러리 매핑 성공
+- [ ] 셀 수가 이전보다 갑자기 몇 배로 늘지 않음 (popcount 직렬 1개 유지)
+- [ ] 면적·셀 수 변화와 이유를 기록
+- 타이밍(setup/hold)과 전력은 이 보고서에 없음. SDC를 넣은 STA로 따로 확인
+
+## 9. 팀 확인 필요
 
 - **지연**: 계획서 4장의 DISPATCH 안(53클록)으로 구현. 교수님 원안은 48클록 (입력 10 + 계산 36 + 출력 2). 어느 쪽으로 할지 확정 필요
-- **reset 2단 동기화기**: 계획서에 없는 추가 사항
-- **독립 검증**: 이 testbench는 설계자 단위검증용. B의 Python 정답 모델로 별도 대조 필요
+- **독립 검증**: B의 독립 검증에서 기능(83,133패킷) 일치 확인. reset 첫 에지 출력 폐기 문제를 발견해 수정함

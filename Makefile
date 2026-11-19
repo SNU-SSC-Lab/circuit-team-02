@@ -25,12 +25,13 @@ wave: $(BUILD)/tb.vvp           ## 파형 생성 후 GTKWave
 lint:                           ## Verilator lint (폭·미사용 신호 등)
 	verilator --lint-only -Wall --top-module t2_top $(RTL)
 
-synth: | $(BUILD)               ## Yosys 일반 셀 합성 (NSPL Liberty 확보 후 LIB= 지정)
+synth: | $(BUILD)               ## Yosys 합성. 보고서: 일반 게이트 synth_generic.log / 실제 셀(LIB=) synth_lib.log
 ifdef LIB
-	yosys -q -p "read_verilog $(RTL); synth -top t2_top; dfflibmap -liberty $(LIB); abc -liberty $(LIB); opt_clean; stat -liberty $(LIB); write_verilog -noattr $(BUILD)/t2_top_netlist.v" | tee $(BUILD)/synth.log
+	yosys -q -p "read_verilog $(RTL); synth -top t2_top; dfflibmap -liberty $(LIB); abc -liberty $(LIB); opt_clean; tee -o $(BUILD)/synth_lib.log stat -liberty $(LIB); write_verilog -noattr $(BUILD)/t2_top_netlist.v"
+	@cat $(BUILD)/synth_lib.log
 else
-	yosys -q -p "read_verilog $(RTL); synth -top t2_top; abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX; opt_clean; tee -o $(BUILD)/synth.log stat; write_verilog -noattr $(BUILD)/t2_top_generic.v"
-	@cat $(BUILD)/synth.log
+	yosys -q -p "read_verilog $(RTL); synth -top t2_top; abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX; opt_clean; tee -o $(BUILD)/synth_generic.log stat; write_verilog -noattr $(BUILD)/t2_top_generic.v"
+	@cat $(BUILD)/synth_generic.log
 endif
 
 clean:
