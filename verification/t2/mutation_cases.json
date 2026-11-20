@@ -1,0 +1,182 @@
+[
+  {
+    "name": "sticky_tie",
+    "target": "rtl/t2_hamming_core.v",
+    "before": "tie_flag_next = new_cost_is_smaller ? 1'b0",
+    "after": "tie_flag_next = new_cost_is_smaller ? tie_flag",
+    "detector": "RESULT_MISMATCH",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "last_equal_wins",
+    "target": "rtl/t2_hamming_core.v",
+    "before": "best_index_next = new_cost_is_smaller ?",
+    "after": "best_index_next = (new_cost_is_smaller || new_cost_is_equal) ?",
+    "detector": "RESULT_MISMATCH",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "skip_last_bit",
+    "target": "rtl/t2_hamming_core.v",
+    "before": "running_cost + {3'd0, diff_bits[0]}",
+    "after": "running_cost + {3'd0,(diff_bits[0] & (bits_counted != 3'd7))}",
+    "detector": "RESULT_MISMATCH",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "bad_r3_index",
+    "target": "rtl/t2_top.v",
+    "before": "(byte_index[1:0] - 2'd1)",
+    "after": "(byte_index == 3'd4 ? 2'd0 : (byte_index[1:0] - 2'd1))",
+    "detector": "RESULT_MISMATCH",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "ignore_ready",
+    "target": "rtl/t2_top.v",
+    "before": "IN_VALID & in_ready_reg",
+    "after": "IN_VALID",
+    "detector": "RESULT_MISMATCH|HOST_PACKET_MISMATCH|INPUT_READY_TIMEOUT|UNEXPECTED_OR_EARLY_OUTPUT|DISPATCH_LATENCY",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "suppress_output",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT_VALID = out_valid_reg;",
+    "after": "assign OUT_VALID = 1'b0;",
+    "detector": "RESPONSE_TIMEOUT",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "drop_high",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT_VALID = out_valid_reg;",
+    "after": "assign OUT_VALID = out_valid_reg & (state != ST_OUT_HIGH);",
+    "detector": "NONCONTIGUOUS_OUTPUT",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "extra_output",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT_VALID = out_valid_reg;",
+    "after": "reg delayed_high;\n    always @(posedge CLK) if(reset) delayed_high<=0; else delayed_high<=(state==ST_OUT_HIGH);\n    assign OUT_VALID = out_valid_reg | delayed_high;",
+    "detector": "READY_DURING_OUTPUT|UNEXPECTED_OR_EARLY_OUTPUT",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "control_x",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT_VALID = out_valid_reg;",
+    "after": "assign OUT_VALID = (state == ST_OUT_LOW) ? 1'bx : out_valid_reg;",
+    "detector": "CONTROL_XZ",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "control_z",
+    "target": "rtl/t2_top.v",
+    "before": "assign IN_READY  = in_ready_reg;",
+    "after": "assign IN_READY = (state == ST_SEND_TO_CORE) ? 1'bz : in_ready_reg;",
+    "detector": "CONTROL_XZ",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "valid_data_z",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT       = out_nibble_reg;",
+    "after": "assign OUT = out_valid_reg ? 4'hz : out_nibble_reg;",
+    "detector": "VALID_OUTPUT_XZ",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "idle_data_x",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT       = out_nibble_reg;",
+    "after": "assign OUT = out_valid_reg ? out_nibble_reg : 4'hx;",
+    "detector": "POSITIVE_DONT_CARE",
+    "test": "pins",
+    "purpose": "positive_control"
+  },
+  {
+    "name": "broken_recovery",
+    "target": "rtl/t2_top.v",
+    "before": "state          <= ST_RECV_LOW;",
+    "after": "state <= (state === ST_WAIT_CORE) ? ST_WAIT_CORE : ST_RECV_LOW;",
+    "detector": "RECOVERY_INPUT_OR_RESULT_TIMEOUT",
+    "test": "recovery",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "all_bytes_nibble_swap",
+    "target": "rtl/t2_top.v",
+    "before": "<= {IN, low_nibble}",
+    "after": "<= {low_nibble, IN}",
+    "detector": "EQUIVALENT_EXTERNAL",
+    "test": "pins",
+    "purpose": "positive_control"
+  },
+  {
+    "name": "r3_only_nibble_swap",
+    "target": "rtl/t2_top.v",
+    "before": "<= {IN, low_nibble}",
+    "after": "<= (byte_index==3'd4) ? {low_nibble, IN} : {IN, low_nibble}",
+    "detector": "RESULT_MISMATCH",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "result_nibbles_reversed",
+    "target": "rtl/t2_top.v",
+    "before": "assign OUT       = out_nibble_reg;",
+    "after": "assign OUT = (state == ST_OUT_LOW) ? core_result_byte[7:4] : (state == ST_OUT_HIGH) ? core_result_byte[3:0] : out_nibble_reg;",
+    "detector": "RESULT_MISMATCH",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "ready_pin_only_stuck",
+    "target": "rtl/t2_top.v",
+    "before": "assign IN_READY  = in_ready_reg;",
+    "after": "assign IN_READY = 1'b0;",
+    "detector": "UNEXPECTED_OR_EARLY_OUTPUT",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "ready_register_stuck",
+    "target": "rtl/t2_top.v",
+    "before": "in_ready_reg  <= (next_state == ST_RECV_LOW) || (next_state == ST_RECV_HIGH);",
+    "after": "in_ready_reg <= 1'b0;",
+    "detector": "INPUT_READY_TIMEOUT",
+    "test": "pins",
+    "purpose": "dut_fault"
+  },
+  {
+    "name": "host_accepted_x",
+    "target": "tb_pins.sv",
+    "before": "IN_VALID=1; IN=value;",
+    "after": "IN_VALID=1; IN=4'hx;",
+    "detector": "ACCEPTED_INPUT_XZ",
+    "test": "pins",
+    "purpose": "host_negative"
+  },
+  {
+    "name": "host_accepted_z",
+    "target": "tb_pins.sv",
+    "before": "IN_VALID=1; IN=value;",
+    "after": "IN_VALID=1; IN=4'hz;",
+    "detector": "ACCEPTED_INPUT_XZ",
+    "test": "pins",
+    "purpose": "host_negative"
+  }
+]
