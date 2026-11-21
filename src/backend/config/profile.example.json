@@ -1,0 +1,73 @@
+{
+  "top": "t2_top",
+  "threads": 4,
+  "review": {
+    "platform_import_reviewed": false,
+    "geometry_source": "",
+    "well_tie_strategy": "",
+    "pdn_source": ""
+  },
+  "geometry": {
+    "die_um": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "core_um": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "placement_density": 0.5
+  },
+  "timing": {
+    "clock_period_ns": 100.0,
+    "uncertainty_ns": 2.0,
+    "input_max_ns": 60.0,
+    "input_min_ns": 0.0,
+    "output_max_ns": 20.0,
+    "output_min_ns": 0.0,
+    "input_transition_ns": null,
+    "output_load_pf": null,
+    "assumption_note": "Initial delay numbers are educational estimates, not measured pad/board timing. Resolve slew/load and actual contract before timing claims."
+  },
+  "wire_rc": {
+    "signal_res_ohm_per_um": null,
+    "signal_cap_pf_per_um": null,
+    "clock_res_ohm_per_um": null,
+    "clock_cap_pf_per_um": null,
+    "source_note": "",
+    "units_verified": false
+  },
+  "pdn": {
+    "rail_width_um": null,
+    "vertical_width_um": null,
+    "vertical_pitch_um": null,
+    "vertical_spacing_um": null,
+    "vertical_offset_um": null,
+    "horizontal_width_um": null,
+    "horizontal_pitch_um": null,
+    "horizontal_spacing_um": null,
+    "horizontal_offset_um": null
+  },
+  "routing_layer_rc": {
+    "MET1": {
+      "res_ohm_per_um": null,
+      "cap_pf_per_um": null,
+      "source_note": ""
+    },
+    "MET2": {
+      "res_ohm_per_um": null,
+      "cap_pf_per_um": null,
+      "source_note": ""
+    },
+    "MET3": {
+      "res_ohm_per_um": null,
+      "cap_pf_per_um": null,
+      "source_note": ""
+    }
+  },
+  "via_rc_note": ""
+}
