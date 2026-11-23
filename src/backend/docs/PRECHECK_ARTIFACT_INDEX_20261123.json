@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "classification": "TEAM_METADATA_ONLY_NO_PDK_CONTENT",
+  "status": "DATA_HANDOFF_READY",
+  "runtime": "RUNTIME_PENDING",
+  "official_checks": {
+    "DRC": "NOT_EXECUTED",
+    "LVS": "NOT_EXECUTED",
+    "PEX": "NOT_EXECUTED",
+    "post_extraction_signoff_STA": "NOT_EXECUTED",
+    "fabrication_submission": "NOT_EXECUTED"
+  },
+  "top": "v_match4_top",
+  "core": "spread_final/t2_top",
+  "physical_dut": "03f74256e895feb84f38b55d699bbfbaa0aced3b",
+  "github_observation": {
+    "observed_utc": "2026-11-23T06:57:01.554Z",
+    "scope": "Immediately before the documentation-only commit",
+    "pull_request": 7,
+    "branch": "backend/t2-pre-signoff-20261121-03f7425",
+    "topic_parent": "8480800cc758b8cc02618e30466c0111565904c3",
+    "base_ref": "main",
+    "base_sha": "bf0bab72a0e369a593a1b8331ca7a50e73bd4fed"
+  },
+  "archives": [
+    {
+      "name": "NATIVE_GPIO_FULL_INPUT_PRIVATE_20261123.zip",
+      "sha256": "d91804bcda318fc96b4d2bba785699ac3238395728399a1d6de17f0a97594140",
+      "distribution": "AUTHORIZED_PRIVATE_TEAM_CHANNEL_ONLY",
+      "contains": "native GPIO, full source, labelled layout and source evidence; not whole historical physical workspace"
+    },
+    {
+      "name": "T2_PRECHECK_CLOSEOUT_DELTA_20261123.zip",
+      "sha256": "7f0df8ae32e2579a2fdb129ae14d947f50bc8aa2f35ac970ef4f6817fef36aa6",
+      "distribution": "AUTHORIZED_PRIVATE_TEAM_CHANNEL_ONLY",
+      "contains": "handoff, selected GUI field maps, helper and evidence; not standalone prepared geometry/rules"
+    }
+  ],
+  "selected_files": [
+    {
+      "role": "GDS",
+      "name": "chip_top_ports.gds",
+      "sha256": "7140c467e1dc871df774014566d82674fe326388755a8320a6ef2ceee0ba3f93"
+    },
+    {
+      "role": "reference_CDL_include_expanded",
+      "name": "whole_chip_reference.cdl",
+      "sha256": "cfc8601d190ed1b48de97c704da6b55bc3e5fbfe10e9593070b5b907c36a4cd6"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "NSPL_05CMOS_PDK_260820.Zip",
+      "sha256": "319377c5e77c568c4dd46414a51ea19746c5ec2a8112ead221d7efa76cbd2953",
+      "distribution": "RECIPIENT_MUST_HAVE_AUTHORIZED_COPY",
+      "usage": "existing delta helper can rebuild prepared files without EDA execution"
+    }
+  ],
+  "private_delivery": {
+    "state": "PRIVATE_DELIVERY_PENDING",
+    "approved_team_location": null,
+    "recipient_access_verified": false,
+    "transfer_performed": false
+  },
+  "source": "Accepted whole-chip input review, locked source hashes and the live Git file reads listed above.",
+  "rtl_content_comparison": {
+    "method": "GitHub Contents by each immutable ref, recomputed Git blob id and SHA-256, recursive tree comparison and original physical run source SHA lock",
+    "files": {
+      "t2_top.v": {
+        "dut": {
+          "path": "rtl/t2_top.v",
+          "commit": "03f74256e895feb84f38b55d699bbfbaa0aced3b",
+          "git_blob": "2b60a4287faf5db8db9e8e9330285457f2f26ddc",
+          "sha256": "d9f53be92c96cbedb158e031e0d6da6048372196710dce9072ddad84550ed120",
+          "bytes": 8150
+        },
+        "head": {
+          "path": "src/rtl/t2_top.v",
+          "commit": "8480800cc758b8cc02618e30466c0111565904c3",
+          "git_blob": "9ecf8842a49fea13d8d8d245899c73435cf93a62",
+          "sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+          "bytes": 8199
+        },
+        "main": {
+          "path": "src/rtl/t2_top.v",
+          "commit": "bf0bab72a0e369a593a1b8331ca7a50e73bd4fed",
+          "git_blob": "9ecf8842a49fea13d8d8d245899c73435cf93a62",
+          "sha256": "08e54faba56464989eb358604c20288b8f7fb49567159455b8596c27c58b4727",
+          "bytes": 8199
+        }
+      },
+      "t2_hamming_core.v": {
+        "dut": {
+          "path": "rtl/t2_hamming_core.v",
+          "commit": "03f74256e895feb84f38b55d699bbfbaa0aced3b",
+          "git_blob": "51816f326317723b384d7335105fa98fef389885",
+          "sha256": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+          "bytes": 7059
+        },
+        "head": {
+          "path": "src/rtl/t2_hamming_core.v",
+          "commit": "8480800cc758b8cc02618e30466c0111565904c3",
+          "git_blob": "51816f326317723b384d7335105fa98fef389885",
+          "sha256": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+          "bytes": 7059
+        },
+        "main": {
+          "path": "src/rtl/t2_hamming_core.v",
+          "commit": "bf0bab72a0e369a593a1b8331ca7a50e73bd4fed",
+          "git_blob": "51816f326317723b384d7335105fa98fef389885",
+          "sha256": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+          "bytes": 7059
+        }
+      }
+    },
+    "conclusion": {
+      "t2_hamming_core.v": "Identical DUT, topic and main bytes.",
+      "t2_top.v": "Topic and main are byte-identical and use two reset synchronizer stages. Physical DUT uses synchronous active-low reset at the first rising edge."
+    }
+  },
+  "validation_handoff": {
+    "stages": [
+      "Assura DRC",
+      "Assura LVS",
+      "Quantus PEX using the same LVS run directory and run name"
+    ],
+    "configuration": "GUI field maps; native RSF/CCL have not been executed",
+    "runtime_status": "RUNTIME_PENDING",
+    "pex_candidate": "rcx_typical, 25 deg C, signal RC, Decoupled, VSS, Transistor DSPF",
+    "official_LVS_database_present": false,
+    "DSPF_present": false
+  },
+  "scope_counts": {
+    "top_ports": 15,
+    "die_sites": 28,
+    "DNC_internal_VSS_external_no_connect": 11,
+    "core_cells": 399,
+    "gpio_instances": 17,
+    "gpio_types": 4,
+    "subcircuits": 42,
+    "reachable_subcircuits": 28
+  }
+}
