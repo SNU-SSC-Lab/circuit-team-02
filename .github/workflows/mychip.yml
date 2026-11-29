@@ -79,7 +79,10 @@ jobs:
         run: python -m harness.run "$TEAM" --dir "$GITHUB_WORKSPACE" --tier "$TIER" --out "$RUNNER_TEMP/results"
       - name: harness self-test (planted bugs must be caught)
         working-directory: .github/mychip
-        run: python -m harness.mutants "$TEAM" --dir "$GITHUB_WORKSPACE"
+        run: |
+          python -m harness.mutants "$TEAM" --dir "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/mutants.json"
+          # mutant가 이 저장소 RTL 경로에 하나도 맞지 않으면 자체 시험은 아무것도 증명하지 못합니다. 통과로 숨기지 않고 알립니다.
+          grep -q '"caught' "$RUNNER_TEMP/mutants.json" || echo "::warning title=harness self-test::no mutant applied to this repository's RTL (all 'not applicable'); the planted-bug self-test proved nothing"
       - name: gate (❌ blocks, ⚠️ only reported)
         if: always()
         working-directory: .github/mychip
