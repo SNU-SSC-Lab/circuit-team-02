@@ -1,0 +1,42 @@
+# Which team builds which chip, and where its design lives in the team repository.
+# A team can declare the same keys in `mychip.toml` at the root of its own repository; that file
+# wins over this one, so a team changes its own paths without a pull request here.
+# Paths are globs relative to the team repository; the design lives under src/ (contract/flow.toml
+# [layout]). Testbenches do not belong in `rtl`.
+
+[teams.circuit-team-01]
+chip = "census8"                  # guide team 1: 3x3 Census
+kind = "digital"
+top = "v_census8_top"
+rtl = ["src/rtl/**/*.v", "src/rtl/**/*.sv"]
+
+[teams.circuit-team-02]
+chip = "match4"                   # guide team 2: Hamming distance, 4-candidate WTA
+kind = "digital"
+top = "t2_top"                    # the guide's example name is v_match4_top; any name, used consistently
+rtl = ["src/rtl/**/*.v"]
+
+[teams.circuit-team-03]
+chip = "ternary8"                 # guide team 3: ternary dot product (club team 3-B)
+kind = "digital"
+top = "v_ternary8_top"
+rtl = ["src/rtl/**/*.v", "src/wrapper/**/*.v"]
+
+[teams.circuit-team-04]
+chip = "bgr"                      # guide team 4: bandgap reference + startup
+kind = "analog"
+top = "B4_bgr_chip_top"           # top cell of the submitted GDS (R2, 2026-11-21), DRC/LVS reports
+
+[teams.circuit-team-05]
+chip = "ternary8"                 # the same chip as team 3 (club team 3-A)
+kind = "digital"
+top = "v_ternary8_top"
+rtl = ["src/**/*.v"]
+# Its PR policy, agent hooks and RTL CI assume these paths at the repository root.
+layout_extra = [".githooks", ".claude", ".codex", "AGENTS.md", "CLAUDE.md", "requirements-ci.txt",
+                "scripts", "tests", "verification"]
+
+[teams.circuit-team-06]
+chip = "ldo"                      # guide team 5: LDO (2.4 V, 0-5 mA); repository since 2026-11-23
+kind = "analog"
+top = "ldo_chip_top"

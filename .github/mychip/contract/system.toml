@@ -1,0 +1,43 @@
+# The board after silicon: the five chips assembled like a combining robot (합체로봇).
+# These are decisions for people (team leads, the club lead, the advisor), not for CI. CI lists
+# every item that is still `open` on each run, and `tapeout` stays red until none is left.
+# Close an item by pull request: set status = "decided", write `decision`, and cite where it was decided.
+
+[[decisions]]
+id = "supply-voltage"
+question = "칩 전원·IO 전압. 안내서 규칙(p. 4)은 '공정명으로 정격을 추정하지 말고 배포 소자·GPIO 정격에 맞추며, 맞지 않으면 지도교수가 전원·출력·보드 조건을 D2에 수정'이다. 4차 PDK 표준셀은 5 V(NSPL 12T)라 디지털은 5 V가 유력하다. 그러면 3.3 V FPGA와는 레벨 변환이 필요하고(p. 39 2번), 3.3 V로 쓴 BGR·LDO 사양을 지도교수가 같은 정격으로 맞춰야 한다."
+evidence = ["guide p. 4", "guide p. 39 (level shifter)", "circuit-team-03 synthesis/reports/nspl_genus_synthesis_20261116.md (NSPL ... 5V)"]
+status = "open"
+decision = ""
+[[decisions]]
+id = "pdk"
+question = "모든 팀이 같은 공식 PDK·표준셀 버전을 쓰는가."
+evidence = ["guide p. 4 (임의의 다른 PDK나 다른 공정 라이브러리로 합성해 제출 가능하다고 판정하지 않는다)", "guide p. 3 (PDK의 MPW_PAD_28pin, 공고의 Calibre·Assura deck)", "circuit-team-03 synthesis/reports/nspl_genus_synthesis_20261116.md (NSPL_05CMOS_PDK_260820)"]
+status = "decided"
+decision = "안내서 기준: 4차 차수에 배포된 공식 PDK 하나만 쓴다(3팀 확인본 NSPL_05CMOS_PDK_260820). 1팀 저장소의 ETRI050 키트는 공개 교육용 표준셀 키트라 연습용이며, 제출 설계는 4차 PDK로 합성·검증한다. 각 팀은 mychip.toml의 pdk에 쓴 PDK 이름·버전을 적어 CI가 대조한다."
+[[decisions]]
+id = "chip-to-chip-stream"
+question = "칩끼리 디지털 스트림을 직접 잇는가(예: Census 출력 → 해밍 입력), FPGA가 중계하는가. OUT에는 ready가 없어 받는 칩이 IN_READY=0일 때 나온 nibble은 사라진다. 직접 연결하려면 받는 칩이 보내는 칩의 출력 시점마다 준비돼 있음을 증명해야 한다."
+evidence = ["guide p. 7 (수신기는 정지할 수 없음)", "link report: harness/link.py"]
+status = "open"
+decision = ""
+
+[[decisions]]
+id = "bgr-to-ldo"
+question = "BGR과 LDO는 power 칩의 두 부분(기준전압 → 센서 전원)이라 보드에서 VREF → VREF_IN으로 잇는 것이 원래 그림이다(p. 1). 전기적으로는 가능하다: LDO 오차증폭기 입력은 MOS 게이트라 BGR 부하 한도(100 nA, 20 pF)를 넘지 않는다(핀 누설 포함 확인 필요). 다만 정확도 예산이 바뀐다: LDO 출력 = 2 × VREF라 BGR ±5%가 그대로 2.4 V에 실려 LDO 자체 ±3%와 합쳐 최악 약 ±8%. 시험 칩끼리는 안내서대로 따로 측정하고, 직결 시험은 추가 항목으로 둔다. LDO는 circuit-team-06(2026-11-23~)이 맡는다."
+evidence = ["guide p. 1 (power 칩의 기준전압·센서 전원)", "guide p. 24 (BGR 부하 0~100 nA, 20 pF)", "guide p. 28 (BGR ±5%)", "guide pp. 29, 33 (외부 기준원 ±1%, LDO ±3%)"]
+status = "open"
+decision = ""
+[[decisions]]
+id = "team-lineup"
+question = "동아리 회로팀 구성이 안내서 5주제와 다르다: 삼진 내적이 두 팀(3-A = circuit-team-05, 3-B = circuit-team-03). LDO는 2026-11-23부터 circuit-team-06이 맡아 안내서 5주제가 모두 찼다. 두 삼진 내적 칩을 모두 제출하는가, 하나는 다른 주제로 바꾸는가."
+evidence = ["Notion Projects (2026-11-19)", "guide p. 1"]
+status = "open"
+decision = ""
+
+[[decisions]]
+id = "top-names"
+question = "칩마다 top cell 이름을 신청서·GDS·netlist·LVS source에서 같게 쓴다. 2팀은 t2_top(안내서 예시 v_match4_top). 운영기관 이름 규칙이 있으면 그것을 따른다."
+evidence = ["guide p. 38"]
+status = "open"
+decision = ""

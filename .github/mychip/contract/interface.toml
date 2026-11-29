@@ -1,0 +1,36 @@
+# The interface every digital chip must keep (MyChip design guide 2026-10-18, pp. 6-7 and 43).
+# Teams do not need to talk to each other about the pins: if a chip passes this contract, it plugs
+# into the same tester and the same board as the others. Change this file only by pull request,
+# with the guide page or the decision that changed it.
+
+[wrapper]                         # identical on census8, match4, ternary8
+ports = [
+  { name = "CLK",       dir = "input",  width = 1 },   # single external clock
+  { name = "RST_N",     dir = "input",  width = 1 },   # synchronous, active low
+  { name = "IN",        dir = "input",  width = 4 },
+  { name = "IN_VALID",  dir = "input",  width = 1 },
+  { name = "IN_READY",  dir = "output", width = 1 },
+  { name = "OUT",       dir = "output", width = 4 },
+  { name = "OUT_VALID", dir = "output", width = 1 },   # the receiver never stalls (no OUT_READY)
+]
+clock_period_ns = 100             # 10 MHz initial target
+reset_min_cycles = 4              # RST_N = 0 for at least 4 rising edges
+restart_idle_cycles = 2           # RST_N rises at a falling edge; the next job starts 2 clocks later
+latency_max_cycles = 32           # last input nibble accepted -> first output nibble, in rising edges
+nibble_order = "low-first"        # 0xA9 crosses the pins as 9, then A
+max_used_pins = 25                # incl. supplies; the 28-pin SOP package stays
+
+[cores.census8]                   # guide pp. 12-15
+in_bytes = 9
+out_bytes = 1
+min_job_cycles = 20
+
+[cores.match4]                    # guide pp. 16-19
+in_bytes = 5
+out_bytes = 1
+min_job_cycles = 48
+
+[cores.ternary8]                  # guide pp. 20-23
+in_bytes = 10
+out_bytes = 2
+min_job_cycles = 24
