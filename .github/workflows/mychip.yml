@@ -1,0 +1,107 @@
+# MyChip 팀 검사: 이 저장소의 칩 하나를 공통 계약으로 검사합니다. 다른 팀 저장소와 secret이 필요 없습니다.
+# 검사기(harness)·계약(contract)·정답 모델(golden)은 .github/mychip/ 에 있습니다
+# (출처와 갱신 방법: .github/mychip/README.md). 칩 사이 교차 검사와 제출 후보 고정(pin)은
+# 비공개 circuit-integration 저장소의 nightly가 따로 합니다.
+#
+# 막는 실패(❌): 포트 계약, 핀 수준 프로토콜·정답 일치, 공통 표준셀 합성.
+# 보고만(⚠️): 최상위 구조, lint 경고, gate-level 시험, 보드 타이밍. (harness/report.py)
+name: MyChip team check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tier:
+        type: choice
+        options: [pr, full]
+        default: pr
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mychip-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  TEAM: circuit-team-02
+  TIER: ${{ inputs.tier || 'pr' }}
+
+jobs:
+  check:
+    name: mychip (${{ inputs.tier || 'pr' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.tier == 'full' && 120 || 40 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iverilog verilator yosys libtcl8.6 > /dev/null
+          pip install -q -r .github/mychip/requirements.txt
+          iverilog -V 2>&1 | head -1; verilator --version; yosys -V
+      # 보드 조건 검사(harness/pdk.py)에는 공개 4차 PDK와 OpenSTA가 필요합니다. 둘 다 캐시합니다.
+      # PDK는 실행할 때만 내려받고(고정 커밋 + SHA-256), 저장소·artifact에는 넣지 않습니다.
+      - name: OpenSTA cache
+        id: sta
+        uses: actions/cache@v4
+        with:
+          path: ~/opensta
+          key: opensta-8b4cc283-cudd-3.0.0-ubuntu-24.04
+      - name: build OpenSTA (first run only)
+        if: steps.sta.outputs.cache-hit != 'true'
+        run: .github/mychip/harness/build_opensta.sh ~/opensta
+      - name: PDK cache
+        id: pdk
+        uses: actions/cache@v4
+        with:
+          path: ~/circuit-pdk
+          key: pdk-NSPL_05CMOS_PDK_260820-2e49115a
+      - name: fetch the public PDK (first run only)
+        if: steps.pdk.outputs.cache-hit != 'true'
+        run: .github/mychip/harness/fetch_pdk.sh ~/circuit-pdk
+      - name: PDK and OpenSTA on the path
+        run: |
+          echo "$HOME/opensta/bin" >> "$GITHUB_PATH"
+          echo "CIRCUIT_PDK=$HOME/circuit-pdk" >> "$GITHUB_ENV"
+      - name: harness unit tests (golden models reproduce the guide)
+        working-directory: .github/mychip
+        run: python -m pytest -q golden harness/test_flow.py harness/test_report.py
+      - name: check ${{ env.TEAM }}
+        working-directory: .github/mychip
+        run: python -m harness.run "$TEAM" --dir "$GITHUB_WORKSPACE" --tier "$TIER" --out "$RUNNER_TEMP/results"
+      - name: harness self-test (planted bugs must be caught)
+        working-directory: .github/mychip
+        run: |
+          python -m harness.mutants "$TEAM" --dir "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/mutants.json"
+          # RTL·gate mutant가 이 저장소 RTL 경로에 하나도 맞지 않으면 심은 버그 시험은 아무것도 증명하지 못합니다
+          # (timing-2ns는 별개의 타이밍 감도 시험). 통과로 숨기지 않고 알립니다.
+          python - "$RUNNER_TEMP/mutants.json" <<'PY'
+          import json, sys
+          report = json.load(open(sys.argv[1]))
+          applied = [k for k, v in report.items() if k != "timing-2ns" and v == "caught"]
+          if not applied:
+              print("::warning title=harness self-test::no RTL/gate mutant applied to this repository's RTL "
+                    "(all 'not applicable'); the planted-bug self-test proved nothing. "
+                    f"timing-2ns: {report.get('timing-2ns')}")
+          PY
+      - name: gate (❌ blocks, ⚠️ only reported)
+        if: always()
+        working-directory: .github/mychip
+        run: |
+          test -f "$RUNNER_TEMP/results/$TEAM.json" || { echo "::error::no result for $TEAM"; exit 1; }
+          python -m harness.report "$RUNNER_TEMP/results" --gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mychip-${{ env.TEAM }}
+          path: ${{ runner.temp }}/results/${{ env.TEAM }}.json
+          if-no-files-found: ignore
+          retention-days: 7

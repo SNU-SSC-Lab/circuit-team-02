@@ -1,6 +1,6 @@
 # mychip/ — RTL 다음 단계 산출물
 
-합성·배치배선·사인오프 결과는 **이 폴더의 정해진 자리**에 둡니다. 팀이 **MyChip PDK 검사**를 켜면 PR마다 이 폴더를 단계별로 자동 검사합니다(아직 안 한 단계는 ⬜, 실패 아님). 켜는 법은 저장소에 `.github/workflows/pdk.yml` 파일 하나를 두는 것입니다([안내](https://github.com/SNU-SSC-Lab/circuit-integration#팀이-켜는-pdk-검사-선택)). 칩끼리의 연결 계약은 지금처럼 `MyChip integration` 체크가 봅니다.
+합성·배치배선·사인오프 결과는 **이 폴더의 정해진 자리**에 둡니다. 팀이 **MyChip PDK 검사**를 켜면 PR마다 이 폴더를 단계별로 자동 검사합니다(아직 안 한 단계는 ⬜, 실패 아님). 켜는 법은 저장소에 `.github/workflows/pdk.yml` 파일 하나를 두는 것입니다([안내](https://github.com/SNU-SSC-Lab/circuit-integration#팀이-켜는-pdk-검사-선택)). 이 칩의 연결 계약은 `MyChip team check`가 PR마다 보고, 다른 칩과의 교차 검사는 `circuit-integration`의 nightly가 봅니다.
 
 이 칩의 top: **`t2_top`** (아래 `<top>` 자리에 그대로 씁니다)
 

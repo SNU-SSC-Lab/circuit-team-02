@@ -1,0 +1,14 @@
+# The top level of every team repository is the same: the design under src/, the team's results
+# under mychip/, documents under docs/, and the files Git and GitHub need at the root. A team adds
+# tool folders that must sit at the root through `layout_extra` in contract/teams.toml (a team's
+# own mychip.toml cannot add any). Anything else at the top is reported by the integration check
+# (⚠️, not blocking: a folder name does not stop chips from connecting).
+# All five teams moved on 2026-11-20 (team PRs: 01 #3, 02 #6, 03 #7, 04 #3, 05 #6).
+#
+# What sits inside mychip/ (netlists, SDC, DRC/LVS reports, GDS hashes) is the team's own
+# verification and is not checked here.
+[layout]
+enforce = true
+required = ["README.md", "src", "mychip"]
+allowed = ["README.md", "src", "mychip", "docs", "mychip.toml",
+           ".github", ".gitignore", ".gitattributes", "LICENSE"]
