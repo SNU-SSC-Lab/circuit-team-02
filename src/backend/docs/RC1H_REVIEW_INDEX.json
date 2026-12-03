@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "classification": "PUBLIC_REVIEW_METADATA",
+  "candidate": "RC1h_feedback04",
+  "top": "v_match4_top",
+  "physical_dut": "03f74256e895feb84f38b55d699bbfbaa0aced3b",
+  "observed_github_before_publication": {
+    "date": "2026-12-01",
+    "head": "1a6e50052886fa6e026d9b2645b2440df1445941",
+    "base": "bf0bab72a0e369a593a1b8331ca7a50e73bd4fed",
+    "branch": "backend/t2-pre-signoff-20261121-03f7425",
+    "pr": 7
+  },
+  "status": "OPEN_SOURCE_TECHNICAL_REVIEW_READY / STRICT_NATIVE_NO_MATCH_REVIEW_REQUIRED",
+  "independent_approval": "PENDING",
+  "official_commercial_checks": "NOT_EXECUTED",
+  "submission": "NOT_EXECUTED",
+  "archives": [
+    {
+      "name": "MyChip_T2_RC1h_feedback04_GDSII_REVIEW.zip",
+      "bytes": 135442,
+      "sha256": "32aab7898b3da5bcaab69a31e0845ff716589c8bb0a8aa2da402a6882e0d02d8"
+    },
+    {
+      "name": "MyChip_T2_RC1h_feedback04_ENGINEERING_PRIVATE.zip",
+      "bytes": 407277256,
+      "sha256": "c1c3347ec51842976e722a0fc368f15462bcfac6bb91d93b08fd90e162d7cb91"
+    }
+  ],
+  "gds": {
+    "name": "v_match4_top.gds",
+    "sha256": "b74d9f732b914cc351d0669cfa4fd8086740ad96c386f4f64ca103d6ff105677"
+  },
+  "private_delivery": {
+    "channel": "AUTHORIZED_TEAM_CHANNEL",
+    "current_candidate_recipient_access": "NOT_VERIFIED_THIS_PUBLICATION",
+    "transfer_performed_this_publication": false
+  },
+  "evidence_lookup": {
+    "release_summary": "RELEASE_READBACK.json",
+    "strict_lvs": "REVIEW_SCOPE.json",
+    "private_file_manifest": "TECHNICAL_DELIVERY.json",
+    "notes": "Ask the artifact custodian for the matching private evidence and any raw files listed separately. This repository does not contain the full RC1h execution environment."
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "dut": "03f74256e895feb84f38b55d699bbfbaa0aced3b",
+  "publication_base": "bf0bab72a0e369a593a1b8331ca7a50e73bd4fed",
+  "pinned_integration": "3f160370f22664c580f7cc973ded70b61e83421b",
+  "pdk_zip_sha256": "319377c5e77c568c4dd46414a51ea19746c5ec2a8112ead221d7efa76cbd2953",
+  "source_sha256": {
+    "Makefile": "f52bf2e56f0dbfc12a23e76a1696a05f51b88503ed97bef4588824c63acd28b7",
+    "rtl/t2_hamming_core.v": "6a524d67467dae385ce5e485406cd5d75b872770886d81a8ff17d8c0857d575c",
+    "rtl/t2_top.v": "d9f53be92c96cbedb158e031e0d6da6048372196710dce9072ddad84550ed120",
+    "tb/tb_t2_top.v": "7db0e2ebcb089ddfdccfc05ea8df26173fb24fb007e4de414bcc42371db16982"
+  },
+  "tool_versions": {
+    "python": "Python 3.12.3",
+    "git": "git version 2.43.0",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "abc": "UC Berkeley, ABC 1.01 (compiled Apr  1 2024 04:53:45)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "klayout": "KLayout 0.28.16",
+    "openroad_pnr": "v2.0-17598-ga008522d8",
+    "openroad_route": "26Q2-2517-g7304ba78ad"
+  },
+  "tool_sha256": {
+    "python": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "git": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+    "yosys": "88c0a12bb814a1a8716b1ae10b482e35d3005ed558e1f5f626b3dc983ea3abd0",
+    "abc": "001a99fb8648794076dd238e42f3bd8c5112a4b8bd89660883325a7e0d006043",
+    "iverilog": "a6071e4b4a68feafca0c8ee0e6aa275eee9a43a108c62801cfd1eca6eab6d8a3",
+    "vvp": "a10bd7d4a0850308ac8c2c98115b6a3084f9be978307610f2a521190c28f4023",
+    "klayout": "32441e21747f7718500e6c36c028229f6f1ce2ffcfe5b11acf03305047639ee3",
+    "openroad_pnr": "93fe61454a52b927602fd6c798c4402214c19e80e7d614636345f0f427ea2f46",
+    "openroad_route": "e69cc5011dc319a46c2f677b94ec7f7abab28f3f136e788071e5125c89daf1d9"
+  },
+  "mapped": {
+    "result": "MAPPED_STRUCTURE_CHECK_COMPLETED",
+    "counts": {
+      "AND2X1": 12,
+      "AOI21X1": 17,
+      "AOI22X1": 13,
+      "DFFPOSX1": 65,
+      "INVX1": 25,
+      "MUX2X1": 30,
+      "NAND2X1": 29,
+      "NAND3X1": 11,
+      "NOR2X1": 54,
+      "NOR3X1": 8,
+      "OAI21X1": 11,
+      "OAI22X1": 8,
+      "OR2X1": 1,
+      "XNOR2X1": 7,
+      "XOR2X1": 8
+    },
+    "cell_count": 299,
+    "cell_area_um2": 184204.80000000002,
+    "sequential_count": 65,
+    "not_proven": [
+      "functional equivalence",
+      "GPIO timing",
+      "placement",
+      "manufacturability"
+    ]
+  },
+  "rtl": {
+    "status": "PASS",
+    "normal": {
+      "cases": 83133,
+      "sampled_clocks": 4487217,
+      "max_latency": 11,
+      "input_accepts": 831330,
+      "output_samples": 166266
+    },
+    "reset": {
+      "status": "PASS",
+      "cases": 165,
+      "recovered": 165,
+      "out_valid_leak_cases": 0,
+      "out_valid_leak_edges": 0,
+      "ready_observation_cases": 0
+    }
+  },
+  "mapped_liberty": {
+    "normal": {
+      "cases": 83133,
+      "sampled_clocks": 4487217,
+      "max_latency": 11,
+      "input_accepts": 831330,
+      "output_samples": 166266
+    },
+    "reset": {
+      "status": "PASS",
+      "cases": 165,
+      "recovered": 165,
+      "out_valid_leak_cases": 0,
+      "out_valid_leak_edges": 0,
+      "ready_observation_cases": 0
+    },
+    "equivalence": {
+      "exit": 0,
+      "equivalence_points": "101",
+      "success_marker": true
+    }
+  },
+  "postroute_liberty": {
+    "normal": {
+      "cases": 83133,
+      "sampled_clocks": 4487217,
+      "max_latency": 11,
+      "input_accepts": 831330,
+      "output_samples": 166266
+    },
+    "reset": {
+      "status": "PASS",
+      "cases": 165,
+      "recovered": 165,
+      "out_valid_leak_cases": 0,
+      "out_valid_leak_edges": 0,
+      "ready_observation_cases": 0
+    },
+    "equivalence": {
+      "exit": 0,
+      "equivalence_points": "68",
+      "success_marker": true
+    }
+  },
+  "official": {
+    "mapped": {
+      "normal": {
+        "status": "DUT_OR_MODEL_FAIL",
+        "error": "DISPATCH_LATENCY"
+      },
+      "reset": {
+        "status": "FAILED_OR_INCOMPLETE",
+        "error": "incomplete reset matrix"
+      },
+      "reset_raw_first_failure": "RECOVERY_RESULT_MISMATCH"
+    },
+    "postroute": {
+      "normal": {
+        "status": "DUT_OR_MODEL_FAIL",
+        "error": "DISPATCH_LATENCY"
+      },
+      "reset": {
+        "status": "FAILED_OR_INCOMPLETE",
+        "error": "incomplete reset matrix"
+      },
+      "reset_raw_first_failure": "RECOVERY_RESULT_MISMATCH"
+    },
+    "isolated_ff": {
+      "official": "0 then 1",
+      "liberty": "1 then 1"
+    }
+  },
+  "physical": {
+    "selected_attempt": "pnr-route-3ku11_tf",
+    "geometry": {
+      "die_um": [
+        0,
+        0,
+        761.6,
+        792
+      ],
+      "core_um": [
+        12.8,
+        36,
+        748.8,
+        756
+      ],
+      "placement_density": 0.52,
+      "padding_sites": 1
+    },
+    "clk_period_ns": 100,
+    "corner": "TT 5V 25C",
+    "cts_original_sinks": 65,
+    "estimated_setup_slack_ns": 33.8,
+    "estimated_hold_slack_ns": 0.02,
+    "timing_model": "Global routing RC estimate only",
+    "unconstrained_report": "",
+    "router_markers": {
+      "Short": 93,
+      "Metal Spacing": 85,
+      "Cut Spacing": 6
+    },
+    "router_markers_total": 184,
+    "router_reported_last": 184,
+    "wire_length_um": [
+      "68487"
+    ],
+    "vias": [
+      "2078"
+    ],
+    "db": {
+      "INSTANCES": 1203,
+      "NETS": 383,
+      "UNPLACED": 0,
+      "MULTIPIN_NET_WITHOUT_DBWIRE": 0,
+      "PG_ITERM_COUNT": 2406,
+      "UNCONNECTED_PG": 0,
+      "WRONG_PG_NET": 0,
+      "ROWS": 20,
+      "BTERMS": 15
+    },
+    "reopen_checks": [
+      "PLACEMENT PASS",
+      "VDD PASS",
+      "VSS PASS"
+    ],
+    "pg_connectivity": {
+      "VDD": "PASS",
+      "VSS": "PASS"
+    },
+    "gds": {
+      "top": "t2_top",
+      "dbu_um": 0.001,
+      "bbox_um": "(0,24.5;750.1,764.5)",
+      "used_official_masters": 22,
+      "unmatched_geometry": [],
+      "all_def_instances_match": true,
+      "hierarchical_via_shapes": {
+        "33": 1354,
+        "35": 1134
+      }
+    },
+    "scope": "CORE_DIAGNOSTIC_ROUTED_DATABASE",
+    "chip_top": "PENDING_PIN_ASSIGNMENT_GPIO_ESD_RING",
+    "official_obs_geometry_change": false,
+    "pnr_build": "OpenROAD 26Q2-2517-g7304ba78ad",
+    "detailed_router_build": "OpenROAD 26Q2-2517-g7304ba78ad",
+    "design_is_routed": true,
+    "congestion_replay": {
+      "final_table": [
+        "MET1               407            62           15.23%             0 /  0 /  0",
+        "MET2              1655           756           45.68%             0 /  0 /  0",
+        "MET3              1785           755           42.30%             0 /  0 /  0",
+        "Total             3847          1573           40.89%             0 /  0 /  0"
+      ],
+      "guide_matches_selected": false,
+      "scope": "Separate replay from global ODB; saved candidate uses original guide"
+    },
+    "cts_clock_buffers": 9,
+    "hold_buffers": 60
+  },
+  "obs_audit": {
+    "official_lef_via1_obstructions": 1619,
+    "identical_cont_gds": 1619,
+    "identical_via1_gds": 0
+  },
+  "exclusions": {
+    "official_DRC": "NOT_EXECUTED_SCOPE_EXCLUDED",
+    "LVS": "NOT_EXECUTED_SCOPE_EXCLUDED",
+    "PEX": "NOT_EXECUTED_SCOPE_EXCLUDED",
+    "signoff_STA": "NOT_EXECUTED_SCOPE_EXCLUDED",
+    "manufacturing_submission": "NOT_AUTHORIZED"
+  },
+  "artifact_sha256": {
+    "route.odb": "4ea766f19b76517c1d99a0f246dfb5d37c59d1b779efce0b2095a5382c9b9495",
+    "route.def": "8f1fb4ce2022b99788218ac0a7c59c26084d3eda96cec871e724506d396cfcf8",
+    "route.v": "80a5667639c871458c1f93062139b3600ceeb22f4a1f6a50bbd52e897b392d45",
+    "t2_top.sdc": "c12e7f59658f8a790e07e4f66766bc0df3b1d71b851d163710d0b371a713efb1",
+    "route.guide": "88517ec46b59413b30db1bde162cf339dd70f91d8531de40af1f2bf73b94699b",
+    "router_internal_violations.rpt": "2d7fc3247eab9be9be9a1210e4b99e030acf182420f5c8a5193fc8e6747d0ec4",
+    "profile.json": "9c7e08cd53d3954cd58b41c05e27f254737d1bdca2e02738a51dd17cdf4640d3",
+    "flow.tcl": "de1adfe8b7e4e394f8d7c29f049c07db9f5ace2f176a15195846ac9d3eddf61f",
+    "pdn.tcl": "437b7873b77cb0f7f149bc5028b855c6d493c270e02b8fb7c33fbea52af30fd7",
+    "constraints.tcl": "5457688cc32a4d0dfecc88d10edf273c128011eafada60a0c9bfd92f02e11f7e",
+    "route_from_def.tcl": "c70f01a0cc5e8fabf03a9b15e98cbe49fc0bc96cae4b7a1d913acef49873af3f",
+    "router_lef_receipt.json": "5c77ce5a62b21ff755c37c62c5849c6df1465e36e36a5ef52dae8071db5f1c54",
+    "cts.odb": "cdcff65d570d6b6e30bf96fe1a7c540087f9f7d61a791efada9452a6afb530b6",
+    "floorplan.odb": "34906da09c87262fdd6a6c8cf51feb310d4465a2c7f2fa05684bd66499ec84a5",
+    "placement.odb": "324c2127b7a5133f5ab0039f8552aa42c027ec332f2872bfa8ec6dbcbc4ca7d9",
+    "global_route.odb": "e8fdcc9d3c06925aa73634555fcbb814529c84fc212f3823c8ae75c64969297e",
+    "global_route_setup_slack.rpt": "45af6a82594f41b05ee000d55fd298a235da73ee3f57aa665120d628c02c75cb",
+    "global_route_hold_slack.rpt": "fa7b8a9478d16e6150025d4c75105e5abc2a182aa62bbffb7fc28f2bdcf9dcaf",
+    "global_route_estimated_timing.rpt": "7a220584888599edd52569db3da45c10978627b21c43d8bef96b2c6044cde4d9",
+    "global_route_constraint_coverage.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core_review.gds": "92c00d2263ed2c598c4aa0af7b57f202d75ef2aa5c13baff810c68d881549100",
+    "gds_check.json": "f101247e80db38aee45d4e102394cc5e3aa7de9d267951206878fd6e7fcb84d8",
+    "db_inventory.rpt": "9d37691621849d5477381ad07d0ea07bd2ef4dd82f645770440d1f678b84d54c",
+    "reopen_checks.rpt": "ace69cd40b3af3edfc3e37a2327a1d7be0b83dcfdd744e9c7ea55035210f6288"
+  },
+  "independent_approval": "PENDING"
+}

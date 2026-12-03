@@ -1,0 +1,74 @@
+{
+  "top": "t2_top",
+  "threads": 4,
+  "review": {
+    "platform_import_reviewed": true,
+    "geometry_source": "Exploratory core; standard cell area 184204.8 um2, integer sites and rows. Pad aperture unqualified.",
+    "well_tie_strategy": "Cell CDL bodies wired to supply nets; physical tap spacing and GPIO connections require later qualified review.",
+    "pdn_source": "Official ICC2 start example rail widths, relative net offsets and stripe pitches. LEF track offsets in use."
+  },
+  "geometry": {
+    "die_um": [
+      0,
+      0,
+      761.6,
+      792
+    ],
+    "core_um": [
+      12.8,
+      36,
+      748.8,
+      756
+    ],
+    "placement_density": 0.52,
+    "padding_sites": 1
+  },
+  "timing": {
+    "clock_period_ns": 100.0,
+    "uncertainty_ns": 2.0,
+    "input_max_ns": 50.0,
+    "input_min_ns": 0.0,
+    "output_max_ns": 20.0,
+    "output_min_ns": 0.0,
+    "input_transition_ns": 1.0,
+    "output_load_pf": 0.5,
+    "assumption_note": "Integration contract input 50 ns, output 20 ns, load 0.5 pF. Slew 1 ns and clock uncertainty 2 ns are planning assumptions. TT only."
+  },
+  "wire_rc": {
+    "signal_res_ohm_per_um": 0.08,
+    "signal_cap_pf_per_um": 7.2336e-05,
+    "clock_res_ohm_per_um": 0.04166667,
+    "clock_cap_pf_per_um": 0.00010097,
+    "source_note": "ITF sheet R / minimum width; nominal C per length = epsilon0*ER*(width/underlying dielectric depth + 2*thickness/min spacing), pF/um. Geometry estimate, no extraction.",
+    "units_verified": true
+  },
+  "pdn": {
+    "rail_width_um": 2.0,
+    "vertical_width_um": 2.0,
+    "vertical_pitch_um": 76.8,
+    "vertical_spacing_um": 36.4,
+    "vertical_offset_um": 1.6,
+    "horizontal_width_um": 2.0,
+    "horizontal_pitch_um": 72.0,
+    "horizontal_spacing_um": 34.0,
+    "horizontal_offset_um": 11.0
+  },
+  "routing_layer_rc": {
+    "MET1": {
+      "res_ohm_per_um": 0.08,
+      "cap_pf_per_um": 0.000101528,
+      "source_note": "ITF sheet R / minimum width; nominal C per length = epsilon0*ER*(width/underlying dielectric depth + 2*thickness/min spacing), pF/um. Geometry estimate, no extraction."
+    },
+    "MET2": {
+      "res_ohm_per_um": 0.08,
+      "cap_pf_per_um": 7.2336e-05,
+      "source_note": "ITF sheet R / minimum width; nominal C per length = epsilon0*ER*(width/underlying dielectric depth + 2*thickness/min spacing), pF/um. Geometry estimate, no extraction."
+    },
+    "MET3": {
+      "res_ohm_per_um": 0.04166667,
+      "cap_pf_per_um": 0.00010097,
+      "source_note": "ITF sheet R / minimum width; nominal C per length = epsilon0*ER*(width/underlying dielectric depth + 2*thickness/min spacing), pF/um. Geometry estimate, no extraction."
+    }
+  },
+  "via_rc_note": "Nominal official ITF vertical resistance 1.5 ohm per cut for VIA1/VIA2. Estimate only."
+}
